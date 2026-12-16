@@ -1,29 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
+  Sun,
+  Moon,
+  Menu,
+  X,
   Mail,
   Copy,
   Check,
-  Sun,
-  Moon,
-  ExternalLink,
-  Terminal,
-  Server,
-  Cpu,
   Code2,
-  Wrench,
-  Users,
+  Server,
+  Terminal,
   GraduationCap,
-  ShieldCheck,
+  Trophy,
   FolderGit2,
-  Sparkles,
   ArrowUpRight,
-  Menu,
-  X,
-  CheckCircle2,
-  MapPin
+  MapPin,
+  Cpu,
+  Users,
+  Sparkles,
 } from 'lucide-react';
 
-const Github = ({ className = "w-4 h-4" }) => (
+// Custom GitHub SVG Icon (tránh lỗi thiếu export ở các bản lucide-react mới)
+const Github = ({ className = 'w-4 h-4' }) => (
   <svg
     viewBox="0 0 24 24"
     fill="currentColor"
@@ -38,389 +36,366 @@ const Github = ({ className = "w-4 h-4" }) => (
   </svg>
 );
 
-
-// Dữ liệu hồ sơ cá nhân chuẩn hóa (Master Data)
-const PROFILE_DATA = {
-  fullName: 'Võ Thành Khánh Duy',
-  brand: 'duykhanh09103.dev',
-  status: 'Sẵn sàng cho vị trí Thực tập sinh Backend (Node.js / JS)',
-  headline: 'Sinh viên CNTT | Lập trình viên Node.js & JavaScript | Xây dựng Web API và ứng dụng thời gian thực',
-  avatarUrl: 'https://github.com/duykhanh09103.png',
-  initials: 'KD',
-  email: 'me@duykhanh09103.dev',
-  githubUrl: 'https://github.com/duykhanh09103',
-  githubHandle: '@duykhanh09103',
-  location: 'Đà Nẵng, Việt Nam',
-  bio: 'Là sinh viên chuyên ngành Công nghệ thông tin tại Đại học Sư phạm Kỹ thuật Đà Nẵng, tôi tập trung phát triển kỹ năng lập trình với nền tảng cốt lõi là JavaScript và Node.js. Thông qua việc tự xây dựng các dự án cá nhân từ Web API đến giao tiếp thời gian thực qua WebSocket, tôi rèn luyện tư duy giải quyết vấn đề và khả năng triển khai sản phẩm từ ý tưởng đến mã nguồn hoàn chỉnh. Tôi đang tìm kiếm cơ hội thực tập ở vị trí Backend Developer để áp dụng kiến thức thực tế, học hỏi quy trình phát triển phần mềm chuyên nghiệp và đóng góp giá trị cho đội ngũ kỹ thuật.',
-  education: {
-    school: 'Đại học Sư phạm Kỹ thuật Đà Nẵng (UTE)',
-    major: 'Chuyên ngành Công nghệ thông tin (CNTT)',
-    verificationNote: 'Toàn bộ mã nguồn dự án được lưu trữ công khai và có thể kiểm chứng trực tiếp qua lịch sử commit trên GitHub (@duykhanh09103).'
-  }
-};
-
-// Dữ liệu nhóm kỹ năng
-const SKILL_GROUPS = [
-  {
-    id: 'core',
-    title: 'Kỹ năng chuyên môn',
-    description: 'Kiến thức nền tảng và phát triển hệ thống phía máy chủ',
-    icon: Server,
-    skills: [
-      'Lập trình Backend',
-      'Xây dựng RESTful API',
-      'Giao tiếp thời gian thực (WebSocket)',
-      'Xử lý bất đồng bộ (Async/Await)'
-    ]
-  },
-  {
-    id: 'tools',
-    title: 'Công cụ & Công nghệ',
-    description: 'Ngôn ngữ lập trình, runtime và hệ sinh thái phát triển',
-    icon: Wrench,
-    skills: [
-      'Node.js',
-      'JavaScript (ES6+)',
-      'Git & GitHub',
-      'Web APIs'
-    ]
-  },
-  {
-    id: 'soft',
-    title: 'Kỹ năng mềm',
-    description: 'Tư duy làm việc và khả năng thích ứng kỹ thuật',
-    icon: Users,
-    skills: [
-      'Tự nghiên cứu tài liệu kỹ thuật',
-      'Giải quyết vấn đề qua dự án thực tế',
-      'Quản lý mã nguồn & làm việc nhóm'
-    ]
-  }
-];
-
-// Dữ liệu dự án tiêu biểu theo công thức X-Y-Z
 const PROJECTS = [
   {
     id: 'ytdlp-web-api',
     title: 'ytdlp-web-api',
     category: 'Backend & API',
-    link: 'https://github.com/duykhanh09103/ytdlp-web-api',
+    repoUrl: 'https://github.com/duykhanh09103/ytdlp-web-api',
     tags: ['Node.js', 'JavaScript', 'REST API', 'yt-dlp'],
+    summary:
+      'Hệ thống Web API và giao diện web bao bọc công cụ dòng lệnh yt-dlp, hỗ trợ trích xuất và tải dữ liệu đa phương tiện trực tuyến.',
     bullets: [
-      'Xây dựng hệ thống Web API bao bọc công cụ yt-dlp bằng Node.js và JavaScript, cho phép trích xuất và tải dữ liệu đa phương tiện qua giao diện web thay vì dòng lệnh.',
-      'Tối ưu hóa luồng xử lý yêu cầu và phản hồi dữ liệu , giúp đơn giản hóa thao tác tích hợp cho ứng dụng phía client.',
-      'Đóng gói và công khai mã nguồn mở trên GitHub với cấu trúc thư mục rõ ràng, dễ dàng cài đặt và triển khai cục bộ.'
-    ]
+      {
+        verb: 'Xây dựng',
+        text: 'hệ thống Web API bằng Node.js và JavaScript giúp trích xuất, tải dữ liệu đa phương tiện qua giao diện web thay vì thao tác dòng lệnh.',
+      },
+      {
+        verb: 'Tối ưu hóa',
+        text: 'luồng xử lý yêu cầu và phản hồi dữ liệu',
+        placeholder: '[Cần bổ sung: định dạng hỗ trợ hoặc tốc độ xử lý]',
+        suffix: ', giúp đơn giản hóa việc tích hợp cho ứng dụng phía client.',
+      },
+      {
+        verb: 'Đóng gói',
+        text: 'và công khai mã nguồn mở trên GitHub với cấu trúc rõ ràng, hỗ trợ cài đặt và triển khai cục bộ nhanh chóng.',
+      },
+    ],
   },
   {
     id: 'minecraft-wschat',
     title: 'Minecraft_wsChat',
     category: 'Realtime & Game',
-    link: 'https://github.com/duykhanh09103/Minecraft_wsChat',
-    tags: ['Node.js', 'JavaScript', 'WebSocket', 'Minecraft'],
+    repoUrl: 'https://github.com/duykhanh09103/Minecraft_wsChat',
+    tags: ['Node.js', 'WebSocket', 'JavaScript', 'Realtime'],
+    summary:
+      'Cầu nối giao tiếp trò chuyện thời gian thực giữa môi trường bên ngoài và máy chủ Minecraft thông qua giao thức WebSocket.',
     bullets: [
-      'Phát triển cầu nối giao tiếp trò chuyện thời gian thực giữa môi trường bên ngoài và máy chủ Minecraft thông qua giao thức WebSocket và Node.js.',
-      'Thiết lập cơ chế lắng nghe và truyền tải sự kiện hai chiều với độ trễ thấp , hỗ trợ quản lý tương tác người chơi hiệu quả.',
-      'Xử lý các kịch bản ngắt kết nối và đồng bộ dữ liệu sự kiện trong game, đảm bảo hệ thống hoạt động ổn định xuyên suốt phiên chạy.'
-    ]
+      {
+        verb: 'Phát triển',
+        text: 'cầu nối giao tiếp thời gian thực giữa ứng dụng bên ngoài và máy chủ Minecraft sử dụng WebSocket và Node.js.',
+      },
+      {
+        verb: 'Thiết lập',
+        text: 'cơ chế lắng nghe và truyền tải sự kiện hai chiều với độ trễ thấp',
+        placeholder: '[Cần bổ sung: tính năng lọc tin nhắn hoặc số kết nối]',
+        suffix: ', hỗ trợ quản lý tương tác người chơi hiệu quả.',
+      },
+      {
+        verb: 'Xử lý',
+        text: 'các kịch bản ngắt kết nối và đồng bộ dữ liệu sự kiện trong game, đảm bảo hệ thống vận hành ổn định.',
+      },
+    ],
   },
   {
     id: 'cool-usb-hub',
     title: 'CoolUsbHub',
     category: 'Tiện ích',
-    link: 'https://github.com/duykhanh09103/CoolUsbHub',
-    tags: ['JavaScript', 'Node.js', 'Hardware Utility'],
+    repoUrl: 'https://github.com/duykhanh09103/CoolUsbHub',
+    tags: ['JavaScript', 'Hardware Utility', 'Open Source'],
+    summary:
+      'Giải pháp tiện ích hỗ trợ quản lý và tương tác với các thiết bị kết nối qua cổng USB.',
     bullets: [
-      'Thiết kế và phát triển giải pháp tiện ích quản lý và tương tác thiết bị USB .',
-      'Giải quyết bài toán kết nối/điều khiển thiết bị ngoại vi, mang lại trải nghiệm thao tác trực quan và thuận tiện hơn.'
-    ]
+      {
+        verb: 'Thiết kế & phát triển',
+        text: 'công cụ tiện ích quản lý và tương tác thiết bị USB',
+        placeholder: '[Cần bổ sung: công nghệ/thư viện chính sử dụng]',
+        suffix: '.',
+      },
+      {
+        verb: 'Giải quyết',
+        text: 'bài toán',
+        placeholder: '[Cần bổ sung: vấn đề cụ thể mà dự án xử lý]',
+        suffix: ', mang lại trải nghiệm thao tác trực quan và thuận tiện hơn cho người dùng.',
+      },
+    ],
   },
   {
     id: 'item-randomizer',
     title: 'Item_randomizer',
     category: 'Realtime & Game',
-    link: 'https://github.com/duykhanh09103/Item_randomizer',
-    tags: ['JavaScript', 'Game Logic'],
+    repoUrl: 'https://github.com/duykhanh09103/Item_randomizer',
+    tags: ['JavaScript', 'Logic & Algorithm', 'Game Tool'],
+    summary:
+      'Công cụ ngẫu nhiên hóa vật phẩm giúp tạo sự đa dạng và kịch tính trong quá trình trải nghiệm trò chơi.',
     bullets: [
-      'Xây dựng công cụ ngẫu nhiên hóa vật phẩm (Item Randomizer) phục vụ tùy biến trải nghiệm chơi game minecraft.',
-      'Tối ưu thuật toán phân phối ngẫu nhiên đảm bảo tính công bằng và khả năng tái sử dụng cấu hình dễ dàng.'
-    ]
-  }
+      {
+        verb: 'Xây dựng',
+        text: 'thuật toán và công cụ ngẫu nhiên hóa vật phẩm',
+        placeholder: '[Cần bổ sung: trò chơi/nền tảng áp dụng]',
+        suffix: '.',
+      },
+      {
+        verb: 'Triển khai',
+        text: 'cơ chế phân phối ngẫu nhiên có kiểm soát',
+        placeholder: '[Cần bổ sung: quy tắc hoặc kết quả đạt được]',
+        suffix: ', đảm bảo tính cân bằng và khả năng tùy biến.',
+      },
+    ],
+  },
 ];
 
-const PROJECT_TABS = ['Tất cả', 'Backend & API', 'Realtime & Game', 'Tiện ích'];
-
-const NAV_LINKS = [
-  { label: 'Giới thiệu', href: '#about' },
-  { label: 'Kỹ năng', href: '#skills' },
-  { label: 'Dự án', href: '#projects' },
-  { label: 'Học vấn & Liên hệ', href: '#contact' }
+const SKILL_GROUPS = [
+  {
+    title: 'Kỹ năng chuyên môn',
+    icon: Server,
+    description: 'Nền tảng phát triển hệ thống phía máy chủ và xử lý dữ liệu.',
+    skills: [
+      'Lập trình Backend',
+      'Thiết kế RESTful API',
+      'Giao tiếp thời gian thực (WebSocket)',
+      'Xử lý bất đồng bộ (Async/Await)',
+      'Tư duy thuật toán & giải quyết bài toán',
+    ],
+  },
+  {
+    title: 'Công cụ & Công nghệ',
+    icon: Cpu,
+    description: 'Hệ sinh thái ngôn ngữ và công cụ phát triển phần mềm.',
+    skills: [
+      'JavaScript (ES6+)',
+      'Node.js',
+      'Git & GitHub',
+      'Web APIs & JSON',
+      'HTTP / WebSocket Protocols',
+    ],
+  },
+  {
+    title: 'Kỹ năng mềm',
+    icon: Users,
+    description: 'Phương pháp học tập và phối hợp trong môi trường kỹ thuật.',
+    skills: [
+      'Tự nghiên cứu tài liệu kỹ thuật',
+      'Phân tích & giải quyết vấn đề độc lập',
+      'Quản lý mã nguồn có hệ thống',
+      'Chủ động học hỏi công nghệ mới',
+    ],
+  },
 ];
 
-// Hàm hỗ trợ làm nổi bật phần [Cần bổ sung...] nếu có trong mô tả
-function renderFormattedBullet(text) {
-  const parts = text.split(/(\[Cần bổ sung[^\]]*\])/g);
-  return parts.map((part, index) => {
-    if (part.startsWith('[Cần bổ sung') && part.endsWith(']')) {
-      return (
-        <span
-          key={index}
-          className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20"
-        >
-          {part}
-        </span>
-      );
-    }
-    return <span key={index}>{part}</span>;
-  });
-}
-
-export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [copiedKey, setCopiedKey] = useState(null); // 'hero-email' | 'contact-email' | 'contact-github'
-  const [activeTab, setActiveTab] = useState('Tất cả');
-  const [avatarError, setAvatarError] = useState(false);
+export function App() {
+  const [dark, setDark] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('Tất cả');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
 
-  // Nạp Google Fonts (Plus Jakarta Sans, Inter, JetBrains Mono) và khởi tạo theme
-  useEffect(() => {
-    const fontLink = document.createElement('link');
-    fontLink.rel = 'stylesheet';
-    fontLink.href =
-      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
-    document.head.appendChild(fontLink);
+  const categories = ['Tất cả', 'Backend & API', 'Realtime & Game', 'Tiện ích'];
 
-    // Kiểm tra tùy chọn giao diện hệ thống
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setDarkMode(true);
-    }
-  }, []);
+  const filteredProjects =
+    activeCategory === 'Tất cả'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
 
-  // Đồng bộ class 'dark' lên thẻ html để hỗ trợ Tailwind dark:
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [darkMode]);
-
-  // Hàm sao chép văn bản vào clipboard an toàn
-  const handleCopy = async (text, key) => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-999999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        document.execCommand('copy');
-        textArea.remove();
-      }
-      setCopiedKey(key);
-      setTimeout(() => {
-        setCopiedKey(null);
-      }, 2200);
-    } catch (err) {
-      console.error('Không thể sao chép:', err);
-    }
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('me@duykhanh09103.dev');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  // Lọc dự án theo tab đang chọn
-  const filteredProjects =
-    activeTab === 'Tất cả'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeTab);
+  // Token màu chuẩn shadcn/ui cho cả Light & Dark mode
+  const theme = {
+    bg: dark ? 'bg-zinc-950 text-zinc-50' : 'bg-zinc-50/70 text-zinc-900',
+    header: dark
+      ? 'bg-zinc-950/80 border-zinc-800'
+      : 'bg-white/80 border-zinc-200',
+    card: dark
+      ? 'bg-zinc-900/60 border-zinc-800 hover:border-zinc-700'
+      : 'bg-white border-zinc-200/90 hover:border-zinc-300 shadow-xs',
+    mutedText: dark ? 'text-zinc-400' : 'text-zinc-600',
+    subtleText: dark ? 'text-zinc-500' : 'text-zinc-500',
+    badge: dark
+      ? 'bg-zinc-800/80 text-zinc-300 border-zinc-700/80'
+      : 'bg-zinc-100 text-zinc-700 border-zinc-200/80',
+    primaryBtn: dark
+      ? 'bg-zinc-50 text-zinc-900 hover:bg-zinc-200'
+      : 'bg-zinc-900 text-white hover:bg-zinc-800',
+    outlineBtn: dark
+      ? 'bg-zinc-900 border-zinc-800 text-zinc-200 hover:bg-zinc-800'
+      : 'bg-white border-zinc-200 text-zinc-800 hover:bg-zinc-100',
+    sectionBorder: dark ? 'border-zinc-800/80' : 'border-zinc-200/80',
+  };
+
+  const navItems = [
+    { label: 'Giới thiệu', href: '#about' },
+    { label: 'Kỹ năng', href: '#skills' },
+    { label: 'Dự án', href: '#projects' },
+    { label: 'Học vấn & Thành tích', href: '#credentials' },
+    { label: 'Liên hệ', href: '#contact' },
+  ];
 
   return (
-    <div
-      className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-200 selection:bg-zinc-900 selection:text-zinc-50 dark:selection:bg-zinc-100 dark:selection:text-zinc-900"
-      style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}
-    >
-      {/* THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR) */}
-      <header className="sticky top-0 z-50 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-950/80 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Brand Logo */}
+    <div className={`min-h-screen transition-colors duration-200 ${theme.bg}`}>
+      {/* STICKY NAVBAR */}
+      <header
+        className={`sticky top-0 z-50 border-b backdrop-blur-md ${theme.header}`}
+      >
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <a
             href="#"
-            className="flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 hover:opacity-80 transition-opacity"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            className="flex items-center gap-2 font-mono text-sm font-bold tracking-tight"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-900 font-mono text-xs font-semibold">
-              &gt;_
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-600 text-white">
+              <Terminal className="h-4 w-4" />
             </span>
-            <span>{PROFILE_DATA.brand}</span>
+            <span>
+              duykhanh09103<span className="text-blue-600">.dev</span>
+            </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Điều hướng chính">
-            {NAV_LINKS.map((link) => (
+          <nav className="hidden md:flex items-center gap-6">
+            {navItems.map((item) => (
               <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors"
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-medium transition-colors hover:text-blue-600 ${theme.mutedText}`}
               >
-                {link.label}
+                {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Right Actions: Theme Toggle & GitHub */}
           <div className="flex items-center gap-2">
-            <a
-              href={PROFILE_DATA.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-
             <button
-              type="button"
-              onClick={() => setDarkMode(!darkMode)}
-              aria-label={darkMode ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors cursor-pointer"
+              onClick={() => setDark(!dark)}
+              aria-label="Chuyển giao diện Sáng/Tối"
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${theme.outlineBtn}`}
             >
-              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {dark ? (
+                <Sun className="h-4 w-4 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4 text-zinc-700" />
+              )}
             </button>
 
-            {/* Mobile Menu Button */}
             <button
-              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Mở menu điều hướng"
-              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+              aria-label="Mở menu"
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border md:hidden ${theme.outlineBtn}`}
             >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileMenuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Navigation */}
+        {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3 space-y-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-md text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-900 dark:hover:text-zinc-50"
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className={`border-t px-4 py-3 md:hidden ${theme.header}`}>
+            <nav className="flex flex-col space-y-2">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-md px-3 py-2 text-sm font-medium ${theme.mutedText} hover:bg-blue-600/10 hover:text-blue-600`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
           </div>
         )}
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6">
-        {/* 1. KHỐI MỞ ĐẦU (HERO SECTION) */}
-        <section className="py-14 sm:py-20 border-b border-zinc-200/80 dark:border-zinc-800/80">
-          <div className="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8 md:gap-12">
-            {/* Nội dung bên trái */}
+      <main className="mx-auto max-w-5xl px-4 sm:px-6">
+        {/* KHỐI 1: HERO SECTION (ĐỊNH DANH CÁ NHÂN) */}
+        <section className={`border-b py-16 sm:py-24 ${theme.sectionBorder}`}>
+          <div className="flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center">
             <div className="flex-1 space-y-5">
-              {/* Status Badge */}
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/80 dark:bg-emerald-950/40 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-600 dark:text-blue-400">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75"></span>
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
                 </span>
-                <span>{PROFILE_DATA.status}</span>
+                Sẵn sàng cho cơ hội Thực tập sinh Backend (Node.js / JS)
               </div>
 
-              {/* Full Name (H1) */}
-              <h1
-                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.15]"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              <div className="space-y-2">
+                <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+                  Võ Thành Khánh Duy
+                </h1>
+                <p className="text-lg font-medium text-blue-600 dark:text-blue-400 sm:text-xl">
+                  Sinh viên CNTT • Lập trình viên Node.js & JavaScript • Xây
+                  dựng Web API & Ứng dụng thời gian thực
+                </p>
+              </div>
+
+              <div
+                className={`flex flex-wrap items-center gap-4 text-sm ${theme.mutedText}`}
               >
-                {PROFILE_DATA.fullName}
-              </h1>
-
-              {/* Positioning Headline */}
-              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed max-w-2xl">
-                {PROFILE_DATA.headline}
-              </p>
-
-              {/* Metadata nhanh */}
-              <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <GraduationCap className="h-4 w-4 text-zinc-400 dark:text-zinc-500" />
+                  <GraduationCap className="h-4 w-4 text-blue-600" />
                   Đại học Sư phạm Kỹ thuật Đà Nẵng
                 </span>
-                <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-zinc-400 dark:text-zinc-500" />
-                  {PROFILE_DATA.location}
+                  <MapPin className="h-4 w-4 text-blue-600" />
+                  Đà Nẵng, Việt Nam
                 </span>
               </div>
 
-              {/* Action Buttons (shadcn/ui Button Variants) */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                {/* Primary Button */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
-                  href={`mailto:${PROFILE_DATA.email}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-50 shadow-sm hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors"
+                  href="#projects"
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all ${theme.primaryBtn}`}
                 >
-                  <Mail className="h-4 w-4" />
-                  <span>Gửi Email</span>
+                  <FolderGit2 className="h-4 w-4" />
+                  Xem dự án tiêu biểu
                 </a>
 
-                {/* Secondary Button */}
-                <button
-                  type="button"
-                  onClick={() => handleCopy(PROFILE_DATA.email, 'hero-email')}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-zinc-200/80 px-4 py-2.5 text-sm font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700/80 transition-colors cursor-pointer"
+                <a
+                  href="https://github.com/duykhanh09103"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${theme.outlineBtn}`}
                 >
-                  {copiedKey === 'hero-email' ? (
+                  <Github className="h-4 w-4" />
+                  GitHub
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+                </a>
+
+                <button
+                  onClick={handleCopyEmail}
+                  className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${theme.outlineBtn}`}
+                >
+                  {copiedEmail ? (
                     <>
-                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-700 dark:text-emerald-300">Đã sao chép!</span>
+                      <Check className="h-4 w-4 text-emerald-500" />
+                      Đã sao chép Email
                     </>
                   ) : (
                     <>
                       <Copy className="h-4 w-4" />
-                      <span>Sao chép Email</span>
+                      me@duykhanh09103.dev
                     </>
                   )}
                 </button>
-
-                {/* Outline Button */}
-                <a
-                  href={PROFILE_DATA.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-900 dark:text-zinc-100 shadow-xs hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
-                >
-                  <Github className="h-4 w-4" />
-                  <span>GitHub Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
-                </a>
               </div>
             </div>
 
-            {/* Avatar bên phải */}
+            {/* Avatar từ GitHub với fallback Monogram */}
             <div className="shrink-0">
-              <div className="relative h-28 w-28 sm:h-36 sm:w-36 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1.5 shadow-sm">
+              <div
+                className={`relative h-32 w-32 overflow-hidden rounded-2xl border-2 sm:h-40 sm:w-40 ${
+                  dark
+                    ? 'border-zinc-800 bg-zinc-900'
+                    : 'border-white bg-blue-50 shadow-md'
+                }`}
+              >
                 {!avatarError ? (
                   <img
-                    src={PROFILE_DATA.avatarUrl}
-                    alt={PROFILE_DATA.fullName}
+                    src="https://github.com/duykhanh09103.png"
+                    alt="Võ Thành Khánh Duy"
                     onError={() => setAvatarError(true)}
-                    className="h-full w-full rounded-xl object-cover"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div
-                    className="h-full w-full rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-2xl sm:text-3xl font-bold text-zinc-700 dark:text-zinc-200 select-none"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    {PROFILE_DATA.initials}
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-600 text-3xl font-bold text-white">
+                    KD
                   </div>
                 )}
               </div>
@@ -428,182 +403,196 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. KHỐI GIỚI THIỆU & KỸ NĂNG (ABOUT & CATEGORIZED SKILLS) */}
-        <section id="about" className="py-14 sm:py-16 border-b border-zinc-200/80 dark:border-zinc-800/80 scroll-mt-16">
-          <div className="space-y-10">
+        {/* KHỐI 2: GIỚI THIỆU & HỆ THỐNG KỸ NĂNG */}
+        <section
+          id="about"
+          className={`border-b py-16 ${theme.sectionBorder}`}
+        >
+          <div className="space-y-12">
             {/* Giới thiệu bản thân */}
             <div className="space-y-4">
-              <div className="space-y-1">
-                <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  01 / Tổng quan
-                </p>
-                <h2
-                  className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  Giới thiệu & Kỹ năng
-                </h2>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+                <Sparkles className="h-3.5 w-3.5" />
+                Giới thiệu bản thân
               </div>
-
-              {/* Bio Card */}
-              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-7 shadow-xs">
-                <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                  {PROFILE_DATA.bio}
-                </p>
-              </div>
-            </div>
-
-            {/* Lưới 3 cột kỹ năng phân nhóm */}
-            <div id="skills" className="scroll-mt-24 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {SKILL_GROUPS.map((group) => {
-                const IconComponent = group.icon;
-                return (
-                  <div
-                    key={group.id}
-                    className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 shadow-xs flex flex-col justify-between hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
-                          <IconComponent className="h-4 w-4" />
-                        </div>
-                        <h3
-                          className="text-base font-bold text-zinc-900 dark:text-zinc-50"
-                          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                        >
-                          {group.title}
-                        </h3>
-                      </div>
-
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-5">
-                        {group.description}
-                      </p>
-
-                      <ul className="space-y-2.5">
-                        {group.skills.map((skill) => (
-                          <li
-                            key={skill}
-                            className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300"
-                          >
-                            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
-                            <span>{skill}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. KHỐI DỰ ÁN & MINH CHỨNG (FEATURED PROJECTS) */}
-        <section id="projects" className="py-14 sm:py-16 border-b border-zinc-200/80 dark:border-zinc-800/80 scroll-mt-16">
-          <div className="space-y-8">
-            {/* Header & Filter Tabs */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  02 / Kho minh chứng
-                </p>
-                <h2
-                  className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  Dự án & Minh chứng
-                </h2>
-              </div>
-
-              {/* shadcn-style TabsList */}
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                Tập trung vào giải pháp thực tế & mã nguồn sạch
+              </h2>
               <div
-                role="tablist"
-                aria-label="Lọc dự án theo danh mục"
-                className="inline-flex flex-wrap items-center rounded-lg bg-zinc-200/70 dark:bg-zinc-900 p-1 border border-zinc-200/80 dark:border-zinc-800"
+                className={`rounded-xl border p-6 leading-relaxed ${theme.card} ${theme.mutedText}`}
               >
-                {PROJECT_TABS.map((tab) => {
-                  const isActive = activeTab === tab;
+                <p>
+                  Là sinh viên chuyên ngành Công nghệ thông tin tại{' '}
+                  <strong className={dark ? 'text-zinc-200' : 'text-zinc-900'}>
+                    Đại học Sư phạm Kỹ thuật Đà Nẵng
+                  </strong>
+                  , tôi tập trung phát triển kỹ năng lập trình với nền tảng cốt
+                  lõi là{' '}
+                  <strong className={dark ? 'text-zinc-200' : 'text-zinc-900'}>
+                    JavaScript và Node.js
+                  </strong>
+                  . Thông qua việc tự xây dựng các dự án cá nhân từ Web API đến
+                  giao tiếp thời gian thực qua WebSocket, tôi rèn luyện tư duy
+                  giải quyết vấn đề và khả năng triển khai sản phẩm từ ý tưởng
+                  đến mã nguồn hoàn chỉnh. Tôi đang tìm kiếm cơ hội thực tập ở
+                  vị trí{' '}
+                  <strong className="text-blue-600 dark:text-blue-400">
+                    Backend Developer
+                  </strong>{' '}
+                  để áp dụng kiến thức thực tế, học hỏi quy trình phát triển
+                  phần mềm chuyên nghiệp và đóng góp giá trị cho đội ngũ kỹ
+                  thuật.
+                </p>
+              </div>
+            </div>
+
+            {/* Phân nhóm kỹ năng */}
+            <div id="skills" className="space-y-6 pt-2">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  <Code2 className="h-3.5 w-3.5" />
+                  Hệ thống năng lực
+                </div>
+                <h2 className="text-2xl font-bold tracking-tight">
+                  Kỹ năng & Công nghệ
+                </h2>
+              </div>
+
+              <div className="grid gap-5 md:grid-cols-3">
+                {SKILL_GROUPS.map((group) => {
+                  const Icon = group.icon;
                   return (
-                    <button
-                      key={tab}
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveTab(tab)}
-                      className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50 shadow-xs'
-                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                      }`}
+                    <div
+                      key={group.title}
+                      className={`flex flex-col justify-between rounded-xl border p-6 transition-all ${theme.card}`}
                     >
-                      {tab}
-                    </button>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600">
+                            <Icon className="h-5 w-5" />
+                          </div>
+                          <h3 className="font-semibold">{group.title}</h3>
+                        </div>
+                        <p className={`text-xs ${theme.subtleText}`}>
+                          {group.description}
+                        </p>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {group.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium ${theme.badge}`}
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Project Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* KHỐI 3: DỰ ÁN & KHO MINH CHỨNG (CÔNG THỨC X-Y-Z) */}
+        <section
+          id="projects"
+          className={`border-b py-16 ${theme.sectionBorder}`}
+        >
+          <div className="space-y-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  <FolderGit2 className="h-3.5 w-3.5" />
+                  Kho minh chứng (Artifacts)
+                </div>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  Dự án tiêu biểu trên GitHub
+                </h2>
+              </div>
+
+              {/* Bộ lọc danh mục */}
+              <div className="flex flex-wrap gap-1.5">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                      activeCategory === cat
+                        ? 'bg-blue-600 text-white'
+                        : `${theme.outlineBtn} border`
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition-all flex flex-col justify-between"
+                  className={`flex flex-col justify-between rounded-xl border p-6 transition-all ${theme.card}`}
                 >
-                  <div>
-                    {/* Top row: Repo title, category badge & GitHub link */}
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2">
-                          <FolderGit2 className="h-4 w-4 text-zinc-500 dark:text-zinc-400 shrink-0" />
-                          <h3
-                            className="text-lg font-bold text-zinc-900 dark:text-zinc-50 group-hover:underline underline-offset-4"
-                            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                          >
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {project.title}
-                            </a>
-                          </h3>
-                        </div>
-                        <span className="inline-flex items-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-800/80 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
                           {project.category}
                         </span>
+                        <h3 className="mt-0.5 font-mono text-lg font-bold">
+                          {project.title}
+                        </h3>
                       </div>
-
                       <a
-                        href={project.link}
+                        href={project.repoUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Xem mã nguồn ${project.title} trên GitHub`}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors shrink-0"
+                        rel="noreferrer"
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${theme.outlineBtn}`}
                       >
                         <Github className="h-3.5 w-3.5" />
-                        <span>Mã nguồn</span>
-                        <ExternalLink className="h-3 w-3 text-zinc-400" />
+                        Mã nguồn
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     </div>
 
-                    {/* X-Y-Z Achievement Bullet Points */}
-                    <ul className="space-y-2.5 mb-6 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                      {project.bullets.map((bullet, idx) => (
+                    <p className={`text-sm ${theme.mutedText}`}>
+                      {project.summary}
+                    </p>
+
+                    {/* Gạch đầu dòng theo công thức X-Y-Z */}
+                    <ul className="space-y-2.5 pt-1 text-sm">
+                      {project.bullets.map((b, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600 shrink-0" />
-                          <span>{renderFormattedBullet(bullet)}</span>
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                          <span className={theme.mutedText}>
+                            <strong
+                              className={
+                                dark ? 'text-zinc-200' : 'text-zinc-900'
+                              }
+                            >
+                              {b.verb}
+                            </strong>{' '}
+                            {b.text}
+                            {b.placeholder && (
+                              <span className="mx-1 inline-block rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-xs font-medium text-amber-700 dark:text-amber-300">
+                                {b.placeholder}
+                              </span>
+                            )}
+                            {b.suffix || ''}
+                          </span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Tech Stack Tags */}
-                  <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap gap-1.5">
+                  <div className="mt-6 flex flex-wrap gap-1.5 border-t pt-4 border-zinc-200/60 dark:border-zinc-800/80">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-xs font-mono text-zinc-700 dark:text-zinc-300"
-                        style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                        className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium ${theme.badge}`}
                       >
                         {tag}
                       </span>
@@ -615,139 +604,120 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. KHỐI HỌC VẤN, XÁC THỰC & LIÊN HỆ (EDUCATION & CONTACT) */}
-        <section id="contact" className="py-14 sm:py-16 scroll-mt-16">
-          <div className="space-y-8">
-            <div className="space-y-1">
-              <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                03 / Xác thực & Kết nối
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-              >
-                Học vấn & Liên hệ
-              </h2>
-            </div>
+        {/* KHỐI 4: XÁC THỰC NĂNG LỰC (HỌC VẤN & THÀNH TÍCH) + LIÊN HỆ */}
+        <section id="credentials" className="py-16">
+          <div className="space-y-12">
+            <div className="space-y-6">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  <Trophy className="h-3.5 w-3.5" />
+                  Xác thực năng lực
+                </div>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  Học vấn & Thành tích
+                </h2>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Education & Verification Card */}
-              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 shadow-xs flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">
+              <div className="grid gap-5 md:grid-cols-2">
+                {/* Thẻ Học vấn Đại học */}
+                <div
+                  className={`rounded-xl border p-6 transition-all ${theme.card}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600">
                       <GraduationCap className="h-5 w-5" />
                     </div>
-                    <div>
-                      <h3
-                        className="text-base font-bold text-zinc-900 dark:text-zinc-50"
-                        style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                      >
-                        {PROFILE_DATA.education.school}
-                      </h3>
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                        {PROFILE_DATA.education.major}
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-semibold">
+                          Đại học Sư phạm Kỹ thuật Đà Nẵng
+                        </h3>
+                        <span className="inline-flex items-center rounded-md bg-blue-600/10 px-2 py-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
+                          Đại học
+                        </span>
+                      </div>
+                      <p className={`text-sm font-medium ${theme.mutedText}`}>
+                        Chuyên ngành: Công nghệ thông tin (CNTT)
+                      </p>
+                      <p className={`pt-1 text-sm ${theme.subtleText}`}>
+                        Tập trung vào phát triển phần mềm, cấu trúc dữ liệu,
+                        mạng máy tính và lập trình ứng dụng Web/Backend.
                       </p>
                     </div>
                   </div>
+                </div>
 
-                  <div className="rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900 p-4 flex items-start gap-3">
-                    <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-                        Xác thực năng lực thực tế
+                {/* Thẻ Thành tích Học sinh giỏi cấp Thành phố */}
+                <div
+                  className={`rounded-xl border p-6 transition-all ${theme.card}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                      <Trophy className="h-5 w-5" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-semibold">
+                          Giải Khuyến khích Học sinh giỏi cấp Thành phố
+                        </h3>
+                        <span className="inline-flex items-center rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+                          Cấp THPT
+                        </span>
+                      </div>
+                      <p className={`text-sm font-medium ${theme.mutedText}`}>
+                        Môn{' '}
+                        <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-xs text-amber-700 dark:text-amber-300">
+                          [Cần bổ sung: Môn thi]
+                        </span>{' '}
+                        • Năm{' '}
+                        <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-xs text-amber-700 dark:text-amber-300">
+                          [Cần bổ sung: Năm đạt giải]
+                        </span>
                       </p>
-                      <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        {PROFILE_DATA.education.verificationNote}
+                      <p className={`pt-1 text-sm ${theme.subtleText}`}>
+                        Minh chứng cho nền tảng tư duy logic, khả năng phân tích
+                        bài toán và giải quyết vấn đề độc lập.
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Contact Card */}
-              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 shadow-xs flex flex-col justify-between space-y-5">
+            {/* Khối Liên hệ nhanh */}
+            <div
+              id="contact"
+              className={`rounded-2xl border p-8 sm:p-10 ${theme.card}`}
+            >
+              <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div className="space-y-2">
-                  <h3
-                    className="text-base font-bold text-zinc-900 dark:text-zinc-50"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    Thông tin liên hệ trực tiếp
-                  </h3>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                    Kết nối qua Email hoặc GitHub để trao đổi về cơ hội thực tập Backend / JavaScript.
+                  <h2 className="text-2xl font-bold tracking-tight">
+                    Kết nối & Trao đổi cơ hội thực tập
+                  </h2>
+                  <p className={`max-w-xl text-sm ${theme.mutedText}`}>
+                    Nếu anh/chị đang tìm kiếm thực tập sinh Node.js / JavaScript
+                    ham học hỏi và có kinh nghiệm xây dựng dự án thực tế, hãy
+                    liên hệ với tôi qua email hoặc GitHub bên dưới.
                   </p>
                 </div>
 
-                <div className="space-y-3">
-                  {/* Email Row */}
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900 px-3.5 py-2.5">
-                    <a
-                      href={`mailto:${PROFILE_DATA.email}`}
-                      className="flex items-center gap-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:underline truncate"
-                    >
-                      <Mail className="h-4 w-4 text-zinc-500 shrink-0" />
-                      <span className="truncate font-mono text-xs sm:text-sm">
-                        {PROFILE_DATA.email}
-                      </span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(PROFILE_DATA.email, 'contact-email')}
-                      aria-label="Sao chép địa chỉ email"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors shrink-0 cursor-pointer"
-                    >
-                      {copiedKey === 'contact-email' ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                          <span className="text-emerald-700 dark:text-emerald-300">Đã chép</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Sao chép</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* GitHub Row */}
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900 px-3.5 py-2.5">
-                    <a
-                      href={PROFILE_DATA.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:underline truncate"
-                    >
-                      <Github className="h-4 w-4 text-zinc-500 shrink-0" />
-                      <span className="truncate font-mono text-xs sm:text-sm">
-                        github.com/duykhanh09103
-                      </span>
-                    </a>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(PROFILE_DATA.githubUrl, 'contact-github')}
-                        aria-label="Sao chép liên kết GitHub"
-                        className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
-                      >
-                        {copiedKey === 'contact-github' ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" />
-                        )}
-                      </button>
-                      <a
-                        href={PROFILE_DATA.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Mở GitHub trong tab mới"
-                        className="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-1.5 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="mailto:me@duykhanh09103.dev"
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${theme.primaryBtn}`}
+                  >
+                    <Mail className="h-4 w-4" />
+                    Gửi Email trực tiếp
+                  </a>
+                  <a
+                    href="https://github.com/duykhanh09103"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${theme.outlineBtn}`}
+                  >
+                    <Github className="h-4 w-4" />
+                    github.com/duykhanh09103
+                  </a>
                 </div>
               </div>
             </div>
@@ -755,15 +725,20 @@ export default function App() {
         </section>
       </main>
 
-      {/* MINIMALIST FOOTER */}
-      <footer className="border-t border-zinc-200/80 dark:border-zinc-800/80 py-8 mt-6">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-          <p>© 2026 Võ Thành Khánh Duy</p>
-          <p className="font-mono text-xs">
-            Built with React, Tailwind CSS &amp; shadcn/ui aesthetics
+      {/* FOOTER */}
+      <footer className={`border-t py-8 ${theme.sectionBorder}`}>
+        <div
+          className={`mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-xs sm:flex-row sm:px-6 ${theme.subtleText}`}
+        >
+          <p>
+            © {new Date().getFullYear()} Võ Thành Khánh Duy • Hồ sơ năng lực số
+            (Digital Portfolio)
           </p>
+          <p>Xây dựng với React & Tailwind CSS • Lưu trữ trên GitHub Pages</p>
         </div>
       </footer>
     </div>
   );
 }
+
+export default App;
