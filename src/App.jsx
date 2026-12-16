@@ -53,7 +53,7 @@ const PROJECTS = [
       {
         verb: 'Tối ưu hóa',
         text: 'luồng xử lý yêu cầu và phản hồi dữ liệu',
-        placeholder: '[Cần bổ sung: định dạng hỗ trợ hoặc tốc độ xử lý]',
+        placeholder: '',
         suffix: ', giúp đơn giản hóa việc tích hợp cho ứng dụng phía client.',
       },
       {
@@ -78,7 +78,7 @@ const PROJECTS = [
       {
         verb: 'Thiết lập',
         text: 'cơ chế lắng nghe và truyền tải sự kiện hai chiều với độ trễ thấp',
-        placeholder: '[Cần bổ sung: tính năng lọc tin nhắn hoặc số kết nối]',
+        placeholder: '',
         suffix: ', hỗ trợ quản lý tương tác người chơi hiệu quả.',
       },
       {
@@ -99,13 +99,13 @@ const PROJECTS = [
       {
         verb: 'Thiết kế & phát triển',
         text: 'công cụ tiện ích quản lý và tương tác thiết bị USB',
-        placeholder: '[Cần bổ sung: công nghệ/thư viện chính sử dụng]',
+        placeholder: '',
         suffix: '.',
       },
       {
         verb: 'Giải quyết',
         text: 'bài toán',
-        placeholder: '[Cần bổ sung: vấn đề cụ thể mà dự án xử lý]',
+        placeholder: '',
         suffix: ', mang lại trải nghiệm thao tác trực quan và thuận tiện hơn cho người dùng.',
       },
     ],
@@ -122,13 +122,13 @@ const PROJECTS = [
       {
         verb: 'Xây dựng',
         text: 'thuật toán và công cụ ngẫu nhiên hóa vật phẩm',
-        placeholder: '[Cần bổ sung: trò chơi/nền tảng áp dụng]',
+        placeholder: '',
         suffix: '.',
       },
       {
         verb: 'Triển khai',
         text: 'cơ chế phân phối ngẫu nhiên có kiểm soát',
-        placeholder: '[Cần bổ sung: quy tắc hoặc kết quả đạt được]',
+        placeholder: '',
         suffix: ', đảm bảo tính cân bằng và khả năng tùy biến.',
       },
     ],
@@ -667,11 +667,11 @@ export function App() {
                       <p className={`text-sm font-medium ${theme.mutedText}`}>
                         Môn{' '}
                         <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-xs text-amber-700 dark:text-amber-300">
-                          [Cần bổ sung: Môn thi]
+                          Tiếng Anh
                         </span>{' '}
                         • Năm{' '}
                         <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-xs text-amber-700 dark:text-amber-300">
-                          [Cần bổ sung: Năm đạt giải]
+                          2026
                         </span>
                       </p>
                       <p className={`pt-1 text-sm ${theme.subtleText}`}>
